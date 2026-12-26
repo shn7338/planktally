@@ -13,6 +13,15 @@ PlankTally plans straight runs of equal-size luxury vinyl plank (LVP) or laminat
 | [I have two rows down and a spare piece](https://planktally.pages.dev/stagger-checker) | Clear run, full length, two earlier starters, candidate offcut and product limits | Closest joint distance, length at the far wall, near-H warning and a possible alternative |
 | [I am deciding between nine and ten cartons](https://planktally.pages.dev/flooring-boxes) | A worked room and a carton of eight | A breakdown of cutting loss, spare planks and whole-carton rounding |
 | [Two shops quoted different box sizes](https://planktally.pages.dev/compare-flooring) | One room, two carton labels and each product’s limits | Effective square-foot price, cost of each rounded order and both cut diagrams |
+| [I have leftover planks and several rooms](https://planktally.pages.dev/multi-room-flooring) | Up to eight separate rooms, one product, boxes and loose boards on hand | A combined order, spending before tax and one cut list per room |
+
+## Check a second room against stock on hand
+
+Open the [multi-room order](https://planktally.pages.dev/multi-room-flooring). The example has two rooms, 15 × 11 ft and 10 × 9 ft. The two layouts take 71 and 40 planks. With 5% repair stock the combined target rounds up to 117 planks. At eight per carton, buying separately would take 16 cartons and buying together takes 15.
+
+The example starts with one complete carton and five loose planks. Subtracting these 13 boards leaves 104 to buy. The result is **13 cartons at $46.20 each, or $600.60**. Set the loose count to four to check the boundary case. One fewer board takes the order to 14 cartons and $646.80.
+
+Only count undamaged full boards of the same product. Offcuts stay within the room that produced them. Each room starts its own rows, so this calculation does not model a continuous floor through a doorway. Room sizes default to feet and plank dimensions to inches. Explicit units such as `3.2 m` or `190.5 mm` work in either place. The room links contain the room and product settings. They omit the rest of the order.
 
 ## From a tape measure to a carton estimate
 
