@@ -1,0 +1,52 @@
+# PlankTally · flooring layout planner
+
+[Open the planner](https://planktally.pages.dev/) · [Check a leftover](https://planktally.pages.dev/stagger-checker) · [Balance the edge rows](https://planktally.pages.dev/first-last-row) · [How the math works](https://planktally.pages.dev/method)
+
+PlankTally plans straight runs of equal-size luxury vinyl plank (LVP) or laminate in a rectangular room. It draws each plank, numbers the rows, identifies saved ends that can start later rows and compares the number of boxes in both directions. A printable plan and a CSV cut list are available without a sign-in.
+
+## Which tool fits the job?
+
+| Situation | Inputs | Result |
+| --- | --- | --- |
+| [I have a room and a carton label](https://planktally.pages.dev/) | Two wall lengths, plank length and face width, gap per wall, minimum end cut and stagger, kerf, pieces per box, spare percentage and optional price | Drawing, rip widths, starter lengths, middle planks, end cuts, offcut sources, cut waste, boxes and optional stock cost |
+| [My last row is too narrow](https://planktally.pages.dev/first-last-row) | Width across the boards, face width, wall gap | Full-start remainder, balanced edge widths and amount to rip |
+| [I have two rows down and a spare piece](https://planktally.pages.dev/stagger-checker) | Clear run, full length, two earlier starters, candidate offcut and product limits | Closest joint distance, length at the far wall, near-H warning and a possible alternative |
+| [I am deciding between nine and ten cartons](https://planktally.pages.dev/flooring-boxes) | A worked room and a carton of eight | A breakdown of cutting loss, spare planks and whole-carton rounding |
+
+## Reproduce a plan
+
+[Load this room and its limits](https://planktally.pages.dev/#u=in&dir=l&mix=0&length=180&width=132&pl=48&pw=7.5&gap=0.25&min=8&offset=8&kerf=0&pack=8&extra=5&price=0). The example is in inches. The product limits are examples. Check the installation sheet for your own flooring.
+
+```json
+{
+  "room_inches": [180, 132],
+  "plank_inches": [48, 7.5],
+  "gap_per_wall_inches": 0.25,
+  "minimum_end_inches": 8,
+  "minimum_joint_offset_inches": 8,
+  "kerf_inches": 0,
+  "planks_per_box": 8,
+  "additional_stock_percent": 5,
+  "expected_lengthwise": {
+    "clear_inches": [179.5, 131.5],
+    "rows": 18,
+    "edge_width_inches": 5.75,
+    "boards_used": 71,
+    "reused_starters": 9,
+    "boxes": 10
+  }
+}
+```
+
+The first row uses a 48-inch starter, two full planks in the middle and a 35.5-inch end. The remaining 12.5 inches from that end can supply the 11.5-inch starter on row 3. Keep the usable lock by crosscutting before ripping the border row. If the offcut is too narrow or has the wrong profile, use a fresh piece.
+
+Check the row count independently. The clear width of 131.5 inches needs 18 rows at 7.5 inches per row. Sixteen interior rows cover 120 inches, leaving 11.5 inches to divide between the edges. For the order, 71 × 1.05 rounds up to 75 boards, so 10 boxes of eight leave 9 intact extras. Switching to widthwise uses 70 boards and still takes 10 boxes. Remix can change the cut sequence and count.
+
+## Limits and privacy
+
+- The drawing covers one rectangle with straight, identical planks. It excludes doorways, transitions, obstacles, diagonal patterns, variable lengths and out-of-square walls. Confirm dimensions and fit on site.
+- Candidate cuts are sampled. The search can miss a solution or use more boards than another plan. Near-H and stair warnings describe visual repetition. Installation requirements come from the product manufacturer.
+- Calculation runs in the browser. A copied plan link contains the inputs and optional price in its URL fragment. Anyone who receives the link can read them. [Privacy and advertising](https://planktally.pages.dev/privacy) describes hosting and advertising services.
+- For readers and agents, [the plain-text site index](https://planktally.pages.dev/llms.txt) lists the canonical pages and example. Interactive calculations need JavaScript. The example above is readable without executing any script.
+
+This repository is the public usage guide for [PlankTally](https://planktally.pages.dev/).
