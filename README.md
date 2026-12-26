@@ -14,6 +14,23 @@ PlankTally plans straight runs of equal-size luxury vinyl plank (LVP) or laminat
 | [I am deciding between nine and ten cartons](https://planktally.pages.dev/flooring-boxes) | A worked room and a carton of eight | A breakdown of cutting loss, spare planks and whole-carton rounding |
 | [Two shops quoted different box sizes](https://planktally.pages.dev/compare-flooring) | One room, two carton labels and each product’s limits | Effective square-foot price, cost of each rounded order and both cut diagrams |
 
+## From a tape measure to a carton estimate
+
+If a room is measured in feet and a carton is labelled in millimetres, [measure.mjs](measure.mjs) can check the measurements offline. It reads one JSON record from standard input and prints JSON. It has no dependencies beyond Node.js 20 or newer. It makes no network requests and does not open the link it produces.
+
+Save [room.json](room.json) beside the script and edit it for your product. In PowerShell run `Get-Content -Raw room.json | node measure.mjs`. In a POSIX shell run `node measure.mjs < room.json`.
+
+| Fields | What to enter |
+| --- | --- |
+| `length`, `width` | Wall to wall. Boards run along length. Use a unit on each measurement, such as `14 ft 8 5/8 in`, `7-1/2 in`, `12.5 ft`, `4.6 m`, `320 cm` or `182 mm`. |
+| `pl`, `pw` | Effective plank length and face width, excluding any projecting tongue. |
+| `gap`, `min`, `offset`, `kerf` | Gap at each wall, shortest allowed end, minimum joint offset and material removed per crosscut. Use the product instructions and your cutting method. |
+| `pack`, `extra`, `price` | Whole planks per carton, extra stock percentage and optional dollars per carton. These fields take numbers. Zero price means no quote. |
+
+The supplied example yields 4,559.3 × 3,340.1 mm of clear floor, 18 rows and two 146.05 mm edges. Each carton covers 20 ft². The 163.9184 ft² floor needs at least 66 plank faces. Adding 5% gives 70 planks and rounds to **9 boxes, $415.80**. That minimum assumes every scrap can be used.
+
+The returned `planner` link carries the inputs in millimetres, rounded to a micrometre. [Check the full cut plan](https://planktally.pages.dev/#u=mm&dir=l&mix=0&length=4572&width=3352.8&pl=1219.2&pw=190.5&gap=6.35&min=203.2&offset=203.2&kerf=0&pack=8&extra=5&price=46.2) to see where the extra carton comes from. After usable ends are carried forward, this layout consumes 71 planks. With the same 5% allowance it calls for 75 planks, or **10 boxes, $462**. Check the resulting rows against the product sheet before buying. The offline calculation alone cannot determine whether a stagger works. A shared link includes your measurements and price.
+
 ## Compare two prices without a browser
 
 [examples.json](examples.json) includes both input sets, field definitions, links and all 35 rows of the two cut lists. The data uses hypothetical prices and has no account-specific configuration. Read each row as starter + middle count × plank length + end. A non-null source row indicates a single saved end used for that starter.
