@@ -12,6 +12,13 @@ PlankTally plans straight runs of equal-size luxury vinyl plank (LVP) or laminat
 | [My last row is too narrow](https://planktally.pages.dev/first-last-row) | Width across the boards, face width, wall gap | Full-start remainder, balanced edge widths and amount to rip |
 | [I have two rows down and a spare piece](https://planktally.pages.dev/stagger-checker) | Clear run, full length, two earlier starters, candidate offcut and product limits | Closest joint distance, length at the far wall, near-H warning and a possible alternative |
 | [I am deciding between nine and ten cartons](https://planktally.pages.dev/flooring-boxes) | A worked room and a carton of eight | A breakdown of cutting loss, spare planks and whole-carton rounding |
+| [Two shops quoted different box sizes](https://planktally.pages.dev/compare-flooring) | One room, two carton labels and each product’s limits | Effective square-foot price, cost of each rounded order and both cut diagrams |
+
+## Compare two prices without a browser
+
+[examples.json](examples.json) includes both input sets, field definitions, links and all 35 rows of the two cut lists. The data uses hypothetical prices and has no account-specific configuration. Read each row as starter + middle count × plank length + end. A non-null source row indicates a single saved end used for that starter.
+
+For the same 15 × 11 ft room, eight 7.5 × 48 in boards at $46.20 a box work out to $2.31/ft². Ten 8 × 48 in boards at $58.93 a box are about $2.21/ft². With 5% spare, the first order is $462.00 and the second is $471.44. Change spare stock to 4% in the [comparison tool](https://planktally.pages.dev/compare-flooring) to see the second order fall to seven boxes and $412.51.
 
 ## Reproduce a plan
 
