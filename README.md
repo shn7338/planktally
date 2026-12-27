@@ -15,6 +15,19 @@ PlankTally plans straight runs of equal-size luxury vinyl plank (LVP) or laminat
 | [Two shops quoted different box sizes](https://planktally.pages.dev/compare-flooring) | One room, two carton labels and each product’s limits | Effective square-foot price, cost of each rounded order and both cut diagrams |
 | [I have leftover planks and several rooms](https://planktally.pages.dev/multi-room-flooring) | Up to eight separate rooms, one product, boxes and loose boards on hand | A combined order, spending before tax and one cut list per room |
 
+## Inspect the 10% extra flooring rule
+
+The [allowance comparison](https://planktally.pages.dev/flooring-boxes#ten-percent) includes a [CSV with 325 simulated room sizes](https://planktally.pages.dev/assets/allowance.csv). Every rectangle has sides from 8 to 20 ft in half-foot increments. Each size appears once with the longer wall first. Each row uses the same 48 × 7½ in plank, 8 pieces per carton, ¼ in gap, 8 in minimum end and joint offset and zero kerf.
+
+For a 10 × 9 ft room, multiply 90 ft² by 1.10, divide by 20 ft² per carton and round up. That gives five cartons, or 40 planks. The initial plan uses 40 along the longer wall and 38 in the other direction. The two remaining planks cover a 5% reserve on 38. The results describe the modeled layouts only. They do not estimate the frequency of excess stock on real projects.
+
+| CSV field | Interpretation |
+| --- | --- |
+| `area_plus_ten_boxes` | Gross area plus 10%, rounded up to 20 ft² cartons |
+| `along_boards`, `across_boards` | New boards consumed in each initial layout, after credit for usable ends |
+| `margin_boards` | Purchased boards minus the smaller of the two cut counts. Negative means both plans need more stock. |
+| `required_five_percent` | Additional boards for 5% of the smaller count, rounded up |
+
 ## Check a second room against stock on hand
 
 Open the [multi-room order](https://planktally.pages.dev/multi-room-flooring). The example has two rooms, 15 × 11 ft and 10 × 9 ft. The two layouts take 71 and 40 planks. With 5% repair stock the combined target rounds up to 117 planks. At eight per carton, buying separately would take 16 cartons and buying together takes 15.
